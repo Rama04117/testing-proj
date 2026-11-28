@@ -10,6 +10,10 @@ import org.mockito.junit.jupiter.MockitoExtension;
 
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+
 
 @ExtendWith(MockitoExtension.class)
 class BookingManagerTest {
@@ -69,4 +73,96 @@ class BookingManagerTest {
         verify(notificationService, times(1))
                 .sendConfirmation("C001", "TXN123");
     }
+
+    @ParameterizedTest
+@CsvSource({
+        "0, 1500",
+        "6, 1500",
+        "2, 0",
+        "2, -100"
+})
+void rejectsInvalidBookingRequests(int quantity, int price) {
+    BookingRequest request = new BookingRequest(
+            "C001",
+            "E001",
+            quantity,
+            price
+    );
+    assertFalse(request.isValid());
+
+assertThrows(
+        IllegalArgumentException.class,
+        () -> bookingManager.processBooking(request)
+        );
+
+    verifyNoInteractions(
+        eventRepository,
+        paymentGateway,
+        notificationService
+);
+
+}
+@Test
+void rejectsBookingWhenEventIsSoldOut() {
+
+    BookingRequest request = new BookingRequest(
+            "C001",
+            "E001",
+            2,
+            1500
+    );
+
+    when(eventRepository.isSoldOut("E001"))
+            .thenReturn(true);
+
+    assertThrows(
+            IllegalStateException.class,
+            () -> bookingManager.processBooking(request)
+    );
+
+    verify(eventRepository, times(1))
+            .isSoldOut("E001");
+
+    verifyNoInteractions(
+            paymentGateway,
+            notificationService
+    );
+
+    verify(eventRepository, never())
+            .saveBooking(any(Booking.class));
+}
+@Test
+void rejectsBookingWhenPaymentFails() {
+
+
+    BookingRequest request = new BookingRequest(
+            "C001",
+            "E001",
+            2,
+            1500
+    );
+
+    when(eventRepository.isSoldOut("E001"))
+            .thenReturn(false);
+
+    when(paymentGateway.processPayment(3000))
+            .thenReturn(null);
+
+    assertThrows(
+            IllegalStateException.class,
+            () -> bookingManager.processBooking(request)
+    );
+
+    verify(eventRepository, times(1))
+            .isSoldOut("E001");
+
+    verify(paymentGateway, times(1))
+            .processPayment(3000);
+
+    verify(eventRepository, never())
+            .saveBooking(any(Booking.class));
+
+    verifyNoInteractions(notificationService);
+}
+
 }

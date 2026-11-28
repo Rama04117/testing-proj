@@ -13,16 +13,23 @@
 - eventId: E001
 - ticketQuantity: 2
 - pricePerTicketInCents: 1500
+- Expected Payment Amount: 3000 cents.
 - Expected Result: Booking successful.
 - Expected Transaction ID: A valid transaction ID.
 
 ### TC-02: Invalid Request
 
-- customerId: C001
-- eventId: E001
-- ticketQuantity: 0
-- pricePerTicketInCents: 1500
-- Expected Result: Request rejected because the ticket quantity is invalid.
+The test uses the following invalid input combinations:
+
+| customerId | eventId | ticketQuantity | pricePerTicketInCents | Reason |
+|---|---|---:|---:|---|
+| C001 | E001 | 0 | 1500 | Quantity below minimum |
+| C001 | E001 | 6 | 1500 | Quantity above maximum |
+| C001 | E001 | 2 | 0 | Price is zero |
+| C001 | E001 | 2 | -100 | Negative price |
+
+- Expected Result: Request rejected.
+- Expected Exception: IllegalArgumentException.
 - Expected External Calls: No dependency methods should be called.
 
 ### TC-03: Sold Out
@@ -33,6 +40,7 @@
 - pricePerTicketInCents: 1500
 - Event Status: Sold Out
 - Expected Result: Booking rejected because the event is sold out.
+- Expected Exception: IllegalStateException.
 - Expected External Calls:
   - isSoldOut(): 1
   - processPayment(): 0
@@ -42,25 +50,15 @@
 ### TC-04: Failed Payment
 
 - customerId: C001
-
 - eventId: E001
-
 - ticketQuantity: 2
-
 - pricePerTicketInCents: 1500
-
 - Event Status: Not Sold Out
-
 - Payment Status: Failed
-
 - Expected Result: Booking rejected because payment failed.
-
+- Expected Exception: IllegalStateException.
 - Expected External Calls:
-
   - isSoldOut(): 1
-
   - processPayment(): 1
-
   - saveBooking(): 0
-
   - sendConfirmation(): 0
