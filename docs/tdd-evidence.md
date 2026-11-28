@@ -102,3 +102,45 @@ mvn -Dtest=BookingManagerTest#rejectsBookingWhenPaymentFails test
 **Conclusion:**
 
 The test passed after adding a check for a null or blank transaction ID. BookingManager now throws IllegalStateException before saving the booking or sending a confirmation.
+
+
+
+## REFACTOR Phase
+
+**Date:** 2026-11-28
+
+**Refactoring Description:**
+
+Introduced a helper method `createValidRequest()` in BookingManagerTest to avoid repeating the creation of identical valid BookingRequest objects.
+
+Replaced repeated BookingRequest construction in:
+
+- successfulBooking()
+
+- rejectsBookingWhenEventIsSoldOut()
+
+- rejectsBookingWhenPaymentFails()
+
+**Test Command:**
+
+```bash
+
+mvn clean test
+
+```
+
+**Result:**
+
+- Tests run: 19
+
+- Failures: 0
+
+- Errors: 0
+
+- Skipped: 0
+
+- Build: SUCCESS
+
+**Conclusion:**
+
+The refactoring reduced code duplication and improved test maintainability without changing the expected behavior. All 19 tests passed after refactoring.
