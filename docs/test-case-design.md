@@ -28,6 +28,21 @@ The test uses the following invalid input combinations:
 | C001 | E001 | 2 | 0 | Price is zero |
 | C001 | E001 | 2 | -100 | Negative price |
 
+
+
+| customerId | eventId | ticketQuantity | pricePerTicketInCents | Reason                           |
+| ---------- | ------- | -------------- | --------------------- | -------------------------------- |
+| C001       | E001    | 0              | 1500                  | Quantity below minimum           |
+| C001       | E001    | 6              | 1500                  | Quantity above maximum           |
+| C001       | E001    | 2              | 0                     | Price is zero                    |
+| C001       | E001    | 2              | -100                  | Negative price                   |
+| null       | E001    | 2              | 1500                  | Customer ID is null              |
+| ""         | E001    | 2              | 1500                  | Customer ID is empty             |
+| " "        | E001    | 2              | 1500                  | Customer ID contains only spaces |
+| C001       | null    | 2              | 1500                  | Event ID is null                 |
+| C001       | ""      | 2              | 1500                  | Event ID is empty                |
+| C001       | " "     | 2              | 1500                  | Event ID contains only spaces    |
+
 - Expected Result: Request rejected.
 - Expected Exception: IllegalArgumentException.
 - Expected External Calls: No dependency methods should be called.
