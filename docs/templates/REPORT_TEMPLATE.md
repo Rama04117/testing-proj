@@ -19,21 +19,37 @@ Briefly describe the design and explain how constructor dependency injection sup
 
 ## 3. Milestone 1: TDD Evidence
 
-For at least two behaviors, record the relevant commit hashes and briefly explain the Red, Green, and Refactor stages.
+Test-Driven Development (TDD) was demonstrated through two booking behaviors: invalid booking request validation and payment failure handling. In both cases, tests were written before the corresponding implementation, followed by implementation and refactoring.
 
-### Behavior 1
+### Behavior 1: Invalid Booking Request
 
-- Red commit:
-- Green commit:
-- Refactor commit, if applicable:
-- Short explanation:
+- **Red commit:** `25bb270`
+- **Green commit:** `342f932`
+- **Refactor commit:** `3ddf6b1`
 
-### Behavior 2
+**Explanation:**
 
-- Red commit:
-- Green commit:
-- Refactor commit, if applicable:
-- Short explanation:
+During the Red stage, tests were added for invalid booking requests, including invalid ticket quantities and prices. The tests failed because the booking validation behavior had not yet been implemented.
+
+During the Green stage, validation was added at the beginning of `processBooking()`, causing invalid requests to be rejected with an `IllegalArgumentException` before interacting with dependencies.
+
+During the Refactor stage, the test code was improved by introducing a reusable `createValidRequest()` helper method and organizing the parameterized validation tests.
+
+### Behavior 2: Failed Payment
+
+- **Red commit:** `25bb270`
+- **Green commit:** `011f79f`
+- **Refactor commit:** `3ddf6b1`
+
+**Explanation:**
+
+During the Red stage, a test was added to verify that a failed payment prevents a booking from being saved or a confirmation notification from being sent. The test initially failed because the payment failure was not handled.
+
+During the Green stage, `BookingManager` was updated to check whether the payment gateway returned a null or blank transaction ID. If payment fails, an `IllegalStateException` is thrown before saving the booking or sending a notification.
+
+During the Refactor stage, the test code was improved by reusing the `createValidRequest()` helper method and cleaning up the test structure.
+
+**Final Verification:** The project was verified using `mvn clean test`. All 19 tests passed with zero failures, zero errors, and zero skipped tests.
 
 ## 4. Limitation of Mocking
 

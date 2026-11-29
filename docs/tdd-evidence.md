@@ -103,9 +103,11 @@ mvn -Dtest=BookingManagerTest#rejectsBookingWhenPaymentFails test
 
 The test passed after adding a check for a null or blank transaction ID. BookingManager now throws IllegalStateException before saving the booking or sending a confirmation.
 
-
-
 ## REFACTOR Phase
+
+**Git Commit:** `3ddf6b1`
+
+**Commit Message:** Refactor booking tests and update test documentation
 
 **Date:** 2026-11-28
 
@@ -116,9 +118,7 @@ Introduced a helper method `createValidRequest()` in BookingManagerTest to avoid
 Replaced repeated BookingRequest construction in:
 
 - successfulBooking()
-
 - rejectsBookingWhenEventIsSoldOut()
-
 - rejectsBookingWhenPaymentFails()
 
 **Test Command:**
@@ -132,13 +132,9 @@ mvn clean test
 **Result:**
 
 - Tests run: 19
-
 - Failures: 0
-
 - Errors: 0
-
 - Skipped: 0
-
 - Build: SUCCESS
 
 **Conclusion:**
