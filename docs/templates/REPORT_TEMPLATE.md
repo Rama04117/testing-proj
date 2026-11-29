@@ -3,9 +3,9 @@
 ## Cover Information
 
 - Course:
-- Milestone:
-- Group number:
-- Student names and IDs:
+- Milestone: one 
+- Group number: 
+- Student names and IDs: 
 - Repository URL:
 - Final commit hash:
 
