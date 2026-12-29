@@ -15,7 +15,9 @@ public class DiscountCalculator {
         if (totalOrdersInLastYear < 0) {
             throw new IllegalArgumentException("Order count cannot be negative");
         }
-
+        if (customerType == CustomerType.NEW && totalOrdersInLastYear >= 10) {
+            throw new IllegalArgumentException("NEW customers cannot have 10 or more orders");
+        }
         int discount = BASE_DISCOUNT + customerTypeBonus(customerType);
         if (subscribedToNewsletter) {
             discount += NEWSLETTER_BONUS;
