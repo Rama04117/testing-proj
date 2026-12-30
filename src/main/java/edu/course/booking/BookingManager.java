@@ -1,3 +1,4 @@
+
 package edu.course.booking;
 
 public class BookingManager {
@@ -24,15 +25,20 @@ public class BookingManager {
             throw new IllegalStateException("Event is sold out");
         }
 
-        int subtotalInCents = request.getTicketQuantity() * request.getPricePerTicketInCents();
+        int subtotalInCents = request.getTicketQuantity()
+                * request.getPricePerTicketInCents();
+
         int discountPercentage = discountCalculator.calculateDiscount(
                 request.getCustomerType(),
                 request.getTotalOrdersInLastYear(),
-                request.isSubscribedToNewsletter());
+                request.isSubscribedToNewsletter()
+        );
+
         int discountInCents = subtotalInCents * discountPercentage / 100;
         int finalAmountInCents = subtotalInCents - discountInCents;
 
         String transactionId = paymentGateway.processPayment(finalAmountInCents);
+
         if (transactionId == null || transactionId.isBlank()) {
             throw new IllegalStateException("Payment Failed");
         }
