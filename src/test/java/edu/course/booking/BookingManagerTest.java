@@ -39,7 +39,6 @@ class BookingManagerTest {
         );
     }
 
-    // Helper method to create a valid booking request
     private BookingRequest createValidRequest() {
         return new BookingRequest(
                 "C001",
@@ -210,5 +209,31 @@ class BookingManagerTest {
                 .saveBooking(any(Booking.class));
 
         verifyNoInteractions(notificationService);
+    } 
+    
+       @Test
+    void passesDiscountedAmountToPaymentGateway() {
+        BookingRequest request = new BookingRequest(
+                "C001",
+                "E001",
+                2,
+                1500,
+                CustomerType.REGULAR,
+                0,
+                true
+        );
+
+        when(eventRepository.isSoldOut("E001"))
+                .thenReturn(false);
+
+        when(paymentGateway.processPayment(anyInt()))
+                .thenReturn("TXN2700");
+
+        String transactionId = bookingManager.processBooking(request);
+
+        assertEquals("TXN2700", transactionId);
+
+        verify(paymentGateway, times(1))
+                .processPayment(2700);
     }
 }
