@@ -5,19 +5,38 @@ public class BookingRequest {
     private final String eventId;
     private final int ticketQuantity;
     private final int pricePerTicketInCents;
+    private final CustomerType customerType;
+    private final int totalOrdersInLastYear;
+    private final boolean subscribedToNewsletter;
 
+    // Original constructor, kept so existing tests still compile.
     public BookingRequest(String customerId, String eventId,
                           int ticketQuantity, int pricePerTicketInCents) {
+        this(customerId, eventId, ticketQuantity, pricePerTicketInCents,
+             null, 0, false);
+    }
+
+    // Extended constructor with the customer details from Milestone 2.
+    public BookingRequest(String customerId, String eventId,
+                          int ticketQuantity, int pricePerTicketInCents,
+                          CustomerType customerType, int totalOrdersInLastYear,
+                          boolean subscribedToNewsletter) {
         this.customerId = customerId;
         this.eventId = eventId;
         this.ticketQuantity = ticketQuantity;
         this.pricePerTicketInCents = pricePerTicketInCents;
+        this.customerType = customerType;
+        this.totalOrdersInLastYear = totalOrdersInLastYear;
+        this.subscribedToNewsletter = subscribedToNewsletter;
     }
 
     public String getCustomerId() { return customerId; }
     public String getEventId() { return eventId; }
     public int getTicketQuantity() { return ticketQuantity; }
     public int getPricePerTicketInCents() { return pricePerTicketInCents; }
+    public CustomerType getCustomerType() { return customerType; }
+    public int getTotalOrdersInLastYear() { return totalOrdersInLastYear; }
+    public boolean isSubscribedToNewsletter() { return subscribedToNewsletter; }
 
     public boolean isValid() {
         return isNotBlank(customerId)
