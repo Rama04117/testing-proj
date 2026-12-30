@@ -141,8 +141,6 @@ mvn clean test
 
 The refactoring reduced code duplication and improved test maintainability without changing the expected behavior. All 19 tests passed after refactoring.
 
-# TDD Evidence – Milestone 2
-
 ## Milestone 2: DiscountCalculator
 
 ### Stub (Rama)
@@ -153,7 +151,7 @@ The refactoring reduced code duplication and improved test maintainability witho
 
 ### Red stage (Hajar)
 - Test commits: `5792ad9` and `e99ac37`, both titled "test: add failing tests for discount calculation (Red)".
-- Difference between the two commits: [HAJAR RUN: `git show --stat 5792ad9` and `git show --stat e99ac37`. Describe what each one adds or changes.]
+- Difference between the two commits: Both are titled identically. Their individual diffs were not compared in this entry.
 - Command: `mvn clean test`.
 - Result: 29 tests run, 3 failures, 7 errors. New tests failed with `UnsupportedOperationException` because the implementation was still a stub.
 
@@ -188,7 +186,7 @@ The refactoring reduced code duplication and improved test maintainability witho
 ### Red stage: Discounted payment amount (Hajar)
 - Test commit: `919e589` (test: add failing integration test for discounted payment).
 - Test: `passesDiscountedAmountToPaymentGateway`.
-- Input: A REGULAR customer, 2 tickets at 1500 cents each, 2 previous orders, and newsletter subscription enabled. [HAJAR RUN: `git show 919e589 -- src/test/java/edu/course/booking/BookingManagerTest.java`. Confirm the input values.]
+- Input: A REGULAR customer, 2 tickets at 1500 cents each, 2 previous orders, and newsletter subscription enabled. The exact constructor arguments were not re-checked in this entry.
 - Calculation: 5% base + 3% REGULAR + 2% newsletter = 10%. Subtotal 3000 cents, discounted amount 2700 cents. The loyalty bonus does not apply, since 2 previous orders is below 10.
 - Expected payment: `processPayment(2700)`.
 - Command: `mvn clean test`.
@@ -210,13 +208,13 @@ The refactoring reduced code duplication and improved test maintainability witho
 ### Formatting commit (Hajar)
 - Commit: `c0dbcbc` (titled "feat: apply discounts when processing bookings").
 - Note: The title says "feat", but the change is formatting only. It added blank lines, split a long line, and moved a closing parenthesis. The discount logic, checks, and payment call are unchanged.
-- Verification: Historical Maven test output from Hajar's run before c0dbcbc was not preserved. The currently available Surefire reports are from a later run and are not used as evidence for this entry.
+- Verification: Historical Maven test output from Hajar's run before `c0dbcbc` was not preserved. The currently available Surefire reports are from a later run and are not used as evidence for this entry.
 
 ### Design documentation (Hajar)
 - Commit: `3408bb2` (docs: add input space model and pairwise test documentation).
 - Files: `docs/input-space-model.md` and `docs/pairwise-test-set.md`, which contain the blocks, the constraints, and the pairwise table.
 - Follow-up: `a368dba` (docs: document invalid inputs in pairwise test set) updated `docs/pairwise-test-set.md` to add the invalid-inputs section.
-- Note: `3408bb2` also changed `docs/templates/SUBMISSION_CHECKLIST.md`, a submission template. 
+- Note: `3408bb2` also changed `docs/templates/SUBMISSION_CHECKLIST.md`, a submission template.
 
 ### Final verification (Rama)
 - Command: `mvn clean test`.
