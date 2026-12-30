@@ -140,54 +140,89 @@ mvn clean test
 **Conclusion:**
 
 The refactoring reduced code duplication and improved test maintainability without changing the expected behavior. All 19 tests passed after refactoring.
+
+# TDD Evidence – Milestone 2
+
 ## Milestone 2: DiscountCalculator
 
 ### Stub (Rama)
-- Commit: 1f18fa8 (feat: add DiscountCalculator stub and CustomerType enum)
-- Purpose: makes the test compile. The method throws UnsupportedOperationException.
-- Fix commit: 2fc7a62 (test: remove misplaced DiscountCalculatorTest from main folder). The test file was first pushed to src/main by mistake, then moved to src/test.
+- Commit: `1f18fa8` (feat: add DiscountCalculator stub and CustomerType enum).
+- Purpose: Makes the test compile. The method throws `UnsupportedOperationException`.
+- Fix commit: `2fc7a62` (test: remove misplaced DiscountCalculatorTest from main folder).
+- Note: The test file was first pushed to `src/main` by mistake and then moved to `src/test`.
 
 ### Red stage (Hajar)
-- Test commit (input validation and discount rules): 5792ad9 or e99ac37 (both titled "test: add failing tests for discount calculation (Red)"). [Hajar: confirm which commit added DiscountCalculatorTest.java, and explain the second commit.]
-- Command: mvn clean test
-- Result: 29 tests run, 3 failures, 7 errors. Every new test failed with UnsupportedOperationException from the stub.
+- Test commits: `5792ad9` and `e99ac37`, both titled "test: add failing tests for discount calculation (Red)".
+- Difference between the two commits: [HAJAR RUN: `git show --stat 5792ad9` and `git show --stat e99ac37`. Describe what each one adds or changes.]
+- Command: `mvn clean test`.
+- Result: 29 tests run, 3 failures, 7 errors. New tests failed with `UnsupportedOperationException` because the implementation was still a stub.
 
-### Green stage 1: input validation (Rama)
-- Commit: bb16e3d
-- Rules: null customer type and negative order count throw IllegalArgumentException.
-- Result: rejectsNullCustomerType and rejectsNegativeOrderCount pass.
+### Green stage 1: Input validation (Rama)
+- Commit: `bb16e3d` (feat: add base discount and input validation (Green for null type and negative orders)).
+- Rules: A null customer type and a negative order count throw `IllegalArgumentException`.
+- Result: `rejectsNullCustomerType` and `rejectsNegativeOrderCount` pass.
 
-### Green stage 2: discount rules (Rama)
-- Commit: 43b1a6d
-- Rules implemented in this commit: base discount 5%, newsletter bonus 2%, customer-type bonus (REGULAR 3%, PREMIUM 5%), loyalty bonus 5% for 10 or more orders, and the 15% cap.
-- Note: the commit message describes only the cap. The diff contains all four rules, because they were implemented together and committed once. They were not committed separately.
-- Result: 28 of 29 tests pass before the NEW rule.
+### Green stage 2: Discount rules and maximum cap (Rama)
+- Commit: `43b1a6d` (feat: cap total discount at 15% (Green for cap test and row 6)).
+- Rules implemented:
+  - Base discount: 5%.
+  - Newsletter subscription bonus: 2%.
+  - REGULAR customer bonus: 3%.
+  - PREMIUM customer bonus: 5%.
+  - Loyalty bonus: 5% for 10 or more previous orders.
+  - Maximum total discount: 15%.
+- Note: The commit message mentions only the cap, but the diff contains all of the rules above. They were implemented and committed together in one commit, not separately.
+- Result: 28 of 29 tests passed before the NEW customer restriction was added.
 
-### Green stage 3: infeasible combination (Rama)
-- Commit: 02e0c27
-- Rule: NEW customers with 10 or more orders throw IllegalArgumentException.
+### Green stage 3: Infeasible combination (Rama)
+- Commit: `02e0c27` (feat: reject NEW customers with 10 or more orders (Green for infeasible combination)).
+- Rule: NEW customers with 10 or more previous orders throw `IllegalArgumentException`.
 - Result: 29 tests run, 0 failures, 0 errors. BUILD SUCCESS.
 
 ### Setup for discounted payment (Rama)
-- Commit: a7785c8 (feat: extend BookingRequest with customer details for discount)
-- Purpose: adds customerType, totalOrdersInLastYear, and subscribedToNewsletter, and keeps the four-value constructor so existing tests still compile.
-- Note: this is a structure change, not a behavior change, and it came before Hajar's Red so her test could compile against it.
+- Commit: `a7785c8` (feat: extend BookingRequest with customer details for discount).
+- Purpose: Adds `customerType`, `totalOrdersInLastYear`, and `subscribedToNewsletter` to `BookingRequest`.
+- The four-argument constructor is kept, so earlier tests still compile.
+- Note: This is a structural change, not a behavior change. It came before Hajar's integration Red test so that the test could use the new customer details.
 
-### Red stage: discounted payment amount (Hajar)
-- Test commit: 919e589 (test: add failing integration test for discounted payment).
-- Test: passesDiscountedAmountToPaymentGateway. A REGULAR customer, 2 tickets at 1500, newsletter subscriber, 2 orders. Expected processPayment(2700).
-- Command: mvn clean test
-- Result: 30 tests run, 1 failure. Expected processPayment(2700), but processPayment(3000) was called. [Hajar: confirm this matches your run.]
+### Red stage: Discounted payment amount (Hajar)
+- Test commit: `919e589` (test: add failing integration test for discounted payment).
+- Test: `passesDiscountedAmountToPaymentGateway`.
+- Input: A REGULAR customer, 2 tickets at 1500 cents each, 2 previous orders, and newsletter subscription enabled. [HAJAR RUN: `git show 919e589 -- src/test/java/edu/course/booking/BookingManagerTest.java`. Confirm the input values.]
+- Calculation: 5% base + 3% REGULAR + 2% newsletter = 10%. Subtotal 3000 cents, discounted amount 2700 cents. The loyalty bonus does not apply, since 2 previous orders is below 10.
+- Expected payment: `processPayment(2700)`.
+- Command: `mvn clean test`.
+- Result: 30 tests run, 1 failure. Expected `processPayment(2700)`, but `processPayment(3000)` was called.
 
 ### Test update: Milestone 1 payment expectation (Hajar)
-- Commit: cc35e91 (test: update Milestone 1 payment expectation for discount)
-- Change: createValidRequest() now uses a NEW customer with 0 orders and no newsletter, and the expected payment changed from 3000 to 2850 in successfulBooking and rejectsBookingWhenPaymentFails.
-- Reason: the Milestone 1 tests failed with "Customer type is required" once the discount was applied. A NEW customer with no newsletter gets 5%, so 3000 minus 150 equals 2850. This is the change the spec allows, since the payment amount is affected by the discount.
+- Commit: `cc35e91` (test: update Milestone 1 payment expectation for discount).
+- Change: `createValidRequest()` now uses a NEW customer with 0 previous orders and no newsletter. The expected payment in `successfulBooking` and `rejectsBookingWhenPaymentFails` changed from 3000 to 2850 cents.
+- Reason: A NEW customer with no newsletter gets the 5% base discount, so 3000 − 150 = 2850 cents. Without this change, the Milestone 1 tests fail with "Customer type is required" once the discount is applied.
 
-### Green stage 4: discounted payment amount (Rama)
-- Commit: a186964 (feat: pass discounted amount to payment gateway)
-- Rule: BookingManager calculates the subtotal (quantity × price), gets the discount percentage from DiscountCalculator using the customer type, order count, and newsletter status, subtracts the discount, and sends the final amount to processPayment.
-- Arithmetic: discountInCents = subtotal × discountPercentage ÷ 100 (integer division), finalAmountInCents = subtotal − discountInCents.
-- Test that drove this: passesDiscountedAmountToPaymentGateway (919e589).
+### Green stage 4: Discounted payment amount (Rama)
+- Commit: `a186964` (feat: pass discounted amount to payment gateway (Green for discount payment test)).
+- Implementation: `BookingManager` calculates the subtotal (ticket quantity × price per ticket), gets the discount percentage from `DiscountCalculator`, subtracts the discount, and passes the final amount to `processPayment`.
+- Arithmetic: `discountInCents = subtotalInCents × discountPercentage ÷ 100` (integer division), and `finalAmountInCents = subtotalInCents − discountInCents`.
+- Test that drove this change: `passesDiscountedAmountToPaymentGateway` (`919e589`).
 - Result: 30 tests run, 0 failures, 0 errors. BUILD SUCCESS.
-- Note: this commit changed only BookingManager.java.
+- Note: This commit changed only `BookingManager.java`.
+
+### Formatting commit (Hajar)
+- Commit: `c0dbcbc` (titled "feat: apply discounts when processing bookings").
+- Note: The title says "feat", but the change is formatting only. It added blank lines, split a long line, and moved a closing parenthesis. The discount logic, checks, and payment call are unchanged.
+- Verification: Historical Maven test output from Hajar's run before c0dbcbc was not preserved. The currently available Surefire reports are from a later run and are not used as evidence for this entry.
+
+### Design documentation (Hajar)
+- Commit: `3408bb2` (docs: add input space model and pairwise test documentation).
+- Files: `docs/input-space-model.md` and `docs/pairwise-test-set.md`, which contain the blocks, the constraints, and the pairwise table.
+- Follow-up: `a368dba` (docs: document invalid inputs in pairwise test set) updated `docs/pairwise-test-set.md` to add the invalid-inputs section.
+- Note: `3408bb2` also changed `docs/templates/SUBMISSION_CHECKLIST.md`, a submission template. 
+
+### Final verification (Rama)
+- Command: `mvn clean test`.
+- Date and time: 2026-12-30, 15:50:48 (from the "Finished at" line).
+- Result:
+  - BookingManagerTest: 16 tests, 0 failures, 0 errors.
+  - DiscountCalculatorTest: 10 tests, 0 failures, 0 errors.
+  - EvenNumberCheckerTest: 4 tests, 0 failures, 0 errors.
+  - Total: 30 tests run, 0 failures, 0 errors, 0 skipped. BUILD SUCCESS.
