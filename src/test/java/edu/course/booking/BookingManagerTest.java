@@ -44,7 +44,11 @@ class BookingManagerTest {
                 "C001",
                 "E001",
                 2,
-                1500
+                1500,
+               CustomerType.NEW,
+               0,
+               false
+
         );
     }
 
@@ -56,7 +60,7 @@ class BookingManagerTest {
         when(eventRepository.isSoldOut("E001"))
                 .thenReturn(false);
 
-        when(paymentGateway.processPayment(3000))
+        when(paymentGateway.processPayment(2850))
                 .thenReturn("TXN123");
 
         String transactionId = bookingManager.processBooking(request);
@@ -67,7 +71,7 @@ class BookingManagerTest {
                 .isSoldOut("E001");
 
         verify(paymentGateway, times(1))
-                .processPayment(3000);
+                .processPayment(2850);
 
         verify(eventRepository, times(1))
                 .saveBooking(any(Booking.class));
@@ -191,7 +195,7 @@ class BookingManagerTest {
         when(eventRepository.isSoldOut("E001"))
                 .thenReturn(false);
 
-        when(paymentGateway.processPayment(3000))
+        when(paymentGateway.processPayment(2850))
                 .thenReturn(null);
 
         assertThrows(
@@ -203,7 +207,7 @@ class BookingManagerTest {
                 .isSoldOut("E001");
 
         verify(paymentGateway, times(1))
-                .processPayment(3000);
+                .processPayment(2850);
 
         verify(eventRepository, never())
                 .saveBooking(any(Booking.class));
