@@ -10,6 +10,19 @@ The characteristics are:
 - Total Orders: 0–9, 10 or more.
 - Newsletter Subscription: false, true.
 
+### Blocks
+
+
+
+
+Each characteristic is split into disjoint and complete blocks:
+
+- **Customer Type:** NEW, REGULAR, PREMIUM (valid); null (invalid).
+- **Total Orders:** less than 0 (invalid); 0–9 (valid); 10 or more (valid).
+- **Newsletter Subscription:** false, true (both valid).
+
+The blocks do not overlap, and together they cover every possible input.
+
 ## 2. Pairwise Test Cases
 
 | Test Case | Customer Type | Total Orders | Newsletter |
@@ -21,7 +34,20 @@ The characteristics are:
 | PW5       | PREMIUM       | 0–9          | false      |
 | PW6       | PREMIUM       | 10 or more   | true       |
 
-## 3. Coverage Justification
+## 3. Invalid Inputs
+
+The invalid blocks (null customer type and total orders less than 0) are not included in the pairwise test table because they do not represent valid input combinations. They are tested separately using focused tests:
+
+- `rejectsNullCustomerType`
+- `rejectsNegativeOrderCount`
+
+The infeasible combination (NEW customer with 10 or more previous orders) is also excluded from the pairwise table and tested separately:
+
+- `rejectsNewCustomerWithTenOrMoreOrders`
+
+These tests verify that invalid inputs and infeasible combinations are rejected with `IllegalArgumentException` rather than being treated as valid discount scenarios.
+
+## 4. Coverage Justification
 
 The six test cases cover all feasible pairs:
 
@@ -42,13 +68,11 @@ The six test cases cover all feasible pairs:
 
 Therefore, all feasible pairs across the three characteristics are covered.
 
-## 4. Excluded Combinations
+## 5. Excluded Combinations
 
-The combination of NEW customers with 10 or more orders is excluded because it violates the system constraint.
+The combination of NEW customers with 10 or more orders is excluded from the pairwise test set because it violates the system constraint. It is tested separately as an infeasible combination.
 
-This combination is infeasible and should be tested separately as an invalid input.
-
-## 5. Pairwise Testing Limitations
+## 6. Pairwise Testing Limitations
 
 Pairwise testing covers interactions between every two characteristics, but it does not guarantee that all three-way interactions or every possible input combination are tested.
 
