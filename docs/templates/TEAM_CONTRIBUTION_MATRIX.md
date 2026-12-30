@@ -1,19 +1,21 @@
-# Team Contribution MatrixTeam Contribution Matrix
+# Team Contribution Matrix
 
-<<<<<<< HEAD
-| Student name and ID| Main responsibilities | Key files or report sections | Representative commit hashes | Contribution confirmed by team |
-| Rama Muath Hamad Remawi (ID: 2335629) | Project setup, production interfaces, BookingRequest and Booking models, BookingManager stub and implementation (Green steps for M1-US1, M1-US2, M1-US4) | src/main/java/edu/course/booking/ (all production files); report sections 1, 2, 3 (Green parts), 4 | 10591df, 5667c8a, bcb5596, 691d908, 6c68d1a, fd5b3d3, 342f932, f0d9e00, 011f79f |Yes|
+This table summarizes each team member's contributions to both Milestone 1 (M1) and Milestone 2 (M2) of the Software Testing Semester Project.
 
-=======
-| Student name and ID| Main responsibilities| Key files or report sections | Commit hashes | Contribution confirmed by team 
+| Team Member                                             | Contributions in M1                                                                                                                                                                                                                                                | Contributions in M2                                                                                                                                                                                                                             | Key Files / Artifacts                                                                                                                                                                                                                                                                                         | Relevant Commits                                                                                                                                         | Contribution Confirmed |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| **Rama Muath Hamad Remawi (ID: 2335629)**               | Project setup; production interfaces; implementation of `BookingRequest` and `Booking` models; implementation of the `BookingManager` stub and production behavior for booking requests, payment processing, and booking management.                               | Implemented `DiscountCalculator`, including discount rules, input validation, and the 15% discount cap. Extended `BookingRequest` to include customer details and integrated the calculated discounted amount into the booking payment process. | `src/main/java/edu/course/booking/` production classes; `DiscountCalculator.java`; `BookingRequest.java`; `BookingManager.java`                                                                                                                                                                               | `10591df`, `5667c8a`, `bcb5596`, `691d908`, `6c68d1a`, `fd5b3d3`, `342f932`, `f0d9e00`, `011f79f`, `bb16e3d`, `43b1a6d`, `02e0c27`, `a7785c8`, `a186964` | Yes                    |
+| **Hajar Yousef Abed Al-Wahab Abu Hamdeh (ID: 2240401)** | Designed and implemented booking test cases; added successful booking, invalid request, sold-out event, and failed-payment tests; used Mockito stubbing and interaction verification; documented TDD evidence; refactored tests and updated project documentation. | Added the integration test for discounted payment; updated existing payment expectations to reflect discount behavior; prepared the input space model and pairwise test set; documented invalid inputs and updated project documentation.       | `src/test/java/edu/course/booking/BookingManagerTest.java`; `src/test/java/edu/course/booking/DiscountCalculatorTest.java`; `docs/test-case-design.md`; `docs/tdd-evidence.md`; `docs/input-space-model.md`; `docs/pairwise-test-set.md`; `docs/templates/AI_USE_LOG.md`; `docs/templates/REPORT_TEMPLATE.md` | `4a02083`, `25bb270`, `b0a8396`, `3ddf6b1`, `c7245b4`, `919e589`, `cc35e91`, `3408bb2`, `a368dba`                                                        | Yes                    |
 
-| Rama Muath Hamad Remawi (ID: 2335629)| Project setup, production interfaces, BookingRequest and Booking models, BookingManager stub and implementation (Green steps for M1-US1, M1-US2, M1-US4)| `src/main/java/edu/course/booking/` (all production files); report sections 1, 2, 3 (Green parts), 4| `10591df`, `5667c8a`, `bcb5596`, `691d908`, `6c68d1a`, `fd5b3d3`, `342f932`, `f0d9e00`, `011f79f`, `67af10a` | Yes |
+## Contribution Declaration
 
-| HAJAR YOUSEF ABED AL-WAHAB ABU HAMDEH . (ID: 2240401) | Test case design, successful booking test, invalid request tests, sold-out and failed-payment tests, Mockito stubbing and interaction verification, TDD evidence documentation, test refactoring, and project documentation updates | `src/test/java/edu/course/booking/BookingManagerTest.java`; `docs/test-case-design.md`; `docs/tdd-evidence.md`; `docs/templates/AI_USE_LOG.md`; `docs/templates/REPORT_TEMPLATE.md`; report sections 3 (Red and Refactor parts), 4, 5, Appendix A | `4a02083`, `25bb270`, `b0a8396`, `3ddf6b1`, `c7245b4`| Yes |
+Both team members confirm that the contributions listed above accurately represent their work across Milestone 1 and Milestone 2.
 >>>>>>> ddf6a24d23323666c7c4d35ec7271785a66def2f
 
-## Notes
+**Team Member 1:** Rama Muath Hamad Remawi   
+**Confirmation:** Yes
 
-- Record meaningful contributions, not only the number of commits.
-- Every student should commit through their own GitHub account.
-- Update this matrix throughout the project rather than reconstructing it at the deadline.
+**Team Member 2:** Hajar Yousef Abed Al-Wahab Abu Hamdeh  
+**Confirmation:** Yes
+
+**Date:** [30-12-2026]
